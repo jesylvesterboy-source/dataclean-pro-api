@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- FIXED: Favicon links now use absolute URL from eduxellence.org -->
 <link rel="icon" type="image/x-icon" href="https://eduxellence.org/Eduxellence.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="https://eduxellence.org/Eduxellence.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://eduxellence.org/Eduxellence.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="https://eduxellence.org/Eduxellence.ico">
-<title>DataClean Pro — Free Online Data Cleaning Tool | Eduxellence Analytics</title>
+<title data-i18n="page_title">DataClean Pro — Free Online Data Cleaning Tool | Eduxellence Analytics</title>
 <meta name="description" content="Upload a messy CSV or Excel file and download a perfectly cleaned version instantly. Free tool by Eduxellence Analytics.">
 <meta property="og:title" content="DataClean Pro — Clean Messy CSV/Excel Files Instantly">
 <meta property="og:description" content="Stop spending hours cleaning data manually. Upload your file, get a clean one back in seconds. Free forever.">
@@ -106,6 +105,19 @@ a:hover { text-decoration: underline; }
   border-radius: 20px;
   font-weight: 600 !important;
 }
+
+.lang-select {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: .72rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  margin-left: 1rem;
+}
+.lang-select option { color: #000; }
 
 .hero {
   background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
@@ -795,7 +807,6 @@ footer {
 
 footer a { color: var(--teal); }
 
-/* ── Upsell CTA components (added) ── */
 .upsell-banner {
   display: flex;
   align-items: center;
@@ -865,7 +876,6 @@ footer a { color: var(--teal); }
 
 .upsell-btn.primary:hover { background: var(--navy-mid); color: var(--white); }
 
-/* ── Contact & Support + footer credit ── */
 #contact { scroll-margin-top: 80px; }
 .support-grid {
   display: grid;
@@ -940,65 +950,63 @@ footer a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; bo
 </head>
 <body>
 
-<!-- ── Nav ── -->
 <nav class="nav">
   <a class="nav-logo" href="https://eduxellence.org">
     Eduxellence<span>.</span>
   </a>
   <div class="nav-links">
-    <a href="https://eduxellence.org">Home</a>
-    <a href="https://eduxellence.org/services">Services</a>
-    <a href="https://eduxellence.org/free-tools">Free Tools</a>
-    <a href="https://eduxellence.org/#contact" class="nav-cta">Book an Audit</a>
+    <a href="https://eduxellence.org" data-i18n="nav_home">Home</a>
+    <a href="https://eduxellence.org/services" data-i18n="nav_services">Services</a>
+    <a href="https://eduxellence.org/free-tools" data-i18n="nav_tools">Free Tools</a>
+    <a href="https://eduxellence.org/#contact" class="nav-cta" data-i18n="nav_cta">Book an Audit</a>
   </div>
+  <select id="lang-switcher" class="lang-select" onchange="setSiteLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+  </select>
 </nav>
 
-<!-- ── Hero ── -->
 <section class="hero">
-  <div class="hero-badge">✦ Free Online Tool</div>
-  <h1>Clean Messy Data in<br><span>4 Seconds Flat.</span></h1>
-  <p class="hero-sub">
-    Upload your CSV or Excel file. We fix duplicates, missing values, mixed date formats,
-    currency symbols, inconsistent categories, and outliers — automatically.
+  <div class="hero-badge" data-i18n="hero_badge">✦ Free Online Tool</div>
+  <h1><span data-i18n="hero_title_1">Clean Messy Data in</span><br><span data-i18n="hero_title_2">4 Seconds Flat.</span></h1>
+  <p class="hero-sub" data-i18n="hero_sub">
+    Upload your CSV or Excel file. We fix duplicates, missing values, mixed date formats, currency symbols, inconsistent categories, and outliers — automatically.
   </p>
   <div class="hero-stats">
-    <div class="stat-pill">✓ <strong>No login</strong> required</div>
-    <div class="stat-pill">✓ <strong>No installation</strong> needed</div>
-    <div class="stat-pill">✓ Files deleted <strong>immediately</strong></div>
-    <div class="stat-pill">✓ <strong>Free</strong> forever</div>
+    <div class="stat-pill">✓ <strong data-i18n="stat_login">No login</strong> <span data-i18n="stat_login_2">required</span></div>
+    <div class="stat-pill">✓ <strong data-i18n="stat_install">No installation</strong> <span data-i18n="stat_install_2">needed</span></div>
+    <div class="stat-pill">✓ <span data-i18n="stat_delete_1">Files deleted</span> <strong data-i18n="stat_delete_2">immediately</strong></div>
+    <div class="stat-pill">✓ <strong data-i18n="stat_free">Free</strong> <span data-i18n="stat_free_2">forever</span></div>
   </div>
 </section>
 
-<!-- ── Main Tool ── -->
 <div class="main-container">
   <div class="tool-card">
     <div class="tool-tabs">
-      <button class="tool-tab active" onclick="switchTab('upload')">⬆ Upload & Clean</button>
-      <button class="tool-tab" onclick="switchTab('howto')">📖 How It Works</button>
-      <button class="tool-tab" onclick="switchTab('faq')">💬 FAQ</button>
+      <button class="tool-tab active" onclick="switchTab('upload')" data-i18n="tab_upload">⬆ Upload & Clean</button>
+      <button class="tool-tab" onclick="switchTab('howto')" data-i18n="tab_howto">📖 How It Works</button>
+      <button class="tool-tab" onclick="switchTab('faq')" data-i18n="tab_faq">💬 FAQ</button>
     </div>
 
-    <!-- Upload Panel -->
     <div id="tab-upload" class="panel active">
 
-      <!-- Drop Zone -->
       <div id="drop-zone" onclick="document.getElementById('file-input').click()">
         <div class="drop-icon">📊</div>
-        <div class="drop-title">Drop your file here</div>
-        <div class="drop-sub">or click to browse your computer</div>
+        <div class="drop-title" data-i18n="drop_title">Drop your file here</div>
+        <div class="drop-sub" data-i18n="drop_sub">or click to browse your computer</div>
         <div class="drop-types">
           <span class="type-badge">CSV</span>
           <span class="type-badge">XLSX</span>
           <span class="type-badge">XLS</span>
-          <span class="type-badge">Max 10 MB</span>
+          <span class="type-badge" data-i18n="drop_max">Max 10 MB</span>
         </div>
-        <button class="browse-btn" onclick="event.stopPropagation(); document.getElementById('file-input').click()">
+        <button class="browse-btn" onclick="event.stopPropagation(); document.getElementById('file-input').click()" data-i18n="browse_btn">
           📂 Browse Files
         </button>
       </div>
       <input type="file" id="file-input" accept=".csv,.xlsx,.xls">
 
-      <!-- File selected indicator -->
       <div class="file-selected" id="file-selected">
         <div class="file-icon">📄</div>
         <div class="file-info">
@@ -1008,43 +1016,38 @@ footer a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; bo
         <button class="file-remove" onclick="removeFile()" title="Remove file">✕</button>
       </div>
 
-      <!-- Issues preview -->
       <div id="preview-box">
-        <div class="preview-title">📋 We found these issues in your file:</div>
+        <div class="preview-title" data-i18n="preview_issues">📋 We found these issues in your file:</div>
         <div class="issues-grid" id="issues-grid"></div>
 
-        <!-- Upsell: shown once we know the file has real issues -->
         <div class="upsell-banner">
           <span class="upsell-icon">💡</span>
           <div>
-            <strong>This tool handles cleaning.</strong> For deeper statistical analysis of this data,
-            try
+            <strong data-i18n="upsell_1_strong">This tool handles cleaning.</strong> <span data-i18n="upsell_1_text">For deeper statistical analysis of this data, try</span>
             <div class="upsell-links">
-              <a href="https://stats.eduxellence.org?ref=clean-preview" target="_blank">stats.eduxellence.org →</a>
+              <a href="https://stats.eduxellence.org?ref=clean-preview" target="_blank" data-i18n="upsell_1_link1">stats.eduxellence.org →</a>
               <span style="color:var(--slate-light)">·</span>
-              <a href="https://analytics.eduxellence.org?ref=clean-preview" target="_blank">Hire our team →</a>
+              <a href="https://analytics.eduxellence.org?ref=clean-preview" target="_blank" data-i18n="upsell_1_link2">Hire our team →</a>
             </div>
           </div>
         </div>
 
         <div style="margin-top:1rem">
-          <div class="preview-title" style="font-size:.9rem">First 5 rows (raw):</div>
+          <div class="preview-title" style="font-size:.9rem" data-i18n="preview_raw">First 5 rows (raw):</div>
           <div class="preview-scroll">
             <table class="preview-table" id="preview-table"></table>
           </div>
         </div>
       </div>
 
-      <!-- Error box -->
       <div class="error-box" id="error-box">
         <span style="font-size:1.25rem;flex-shrink:0">⚠</span>
-        <div id="error-text">An error occurred.</div>
+        <div id="error-text" data-i18n="error_default">An error occurred.</div>
       </div>
 
-      <!-- Progress -->
       <div id="progress-section">
         <div class="progress-label">
-          <span id="stage-label">Analysing file…</span>
+          <span id="stage-label" data-i18n="stage_analysing">Analysing file…</span>
           <span id="pct-label">0%</span>
         </div>
         <div class="progress-track">
@@ -1053,172 +1056,163 @@ footer a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; bo
         <div class="stage-list" id="stage-list"></div>
       </div>
 
-      <!-- Success -->
       <div id="success-section">
         <div class="success-card">
           <div class="success-icon">🎉</div>
-          <div class="success-title">Your file is clean!</div>
-          <div class="success-sub">DataClean Pro processed your file in seconds. Here's what we fixed:</div>
+          <div class="success-title" data-i18n="success_title">Your file is clean!</div>
+          <div class="success-sub" data-i18n="success_sub">DataClean Pro processed your file in seconds. Here's what we fixed:</div>
           <div class="result-grid" id="result-grid"></div>
-          <button class="download-btn" id="download-btn" onclick="triggerDownload()">
+          <button class="download-btn" id="download-btn" onclick="triggerDownload()" data-i18n="download_btn">
             ⬇ Download Cleaned File (.xlsx)
           </button>
-          <button class="clean-another" onclick="resetTool()">↩ Clean another file</button>
+          <button class="clean-another" onclick="resetTool()" data-i18n="clean_another">↩ Clean another file</button>
 
-          <!-- Upsell: peak-trust moment, right after a successful clean -->
           <div class="upsell-box">
-            <div class="upsell-title">🚀 Now that it's clean, put it to work</div>
-            <div class="upsell-desc">
-              Need regressions, forecasting, or statistical modelling on this dataset?
-              Or a custom, automated pipeline so you never clean data by hand again?
+            <div class="upsell-title" data-i18n="upsell_2_title">🚀 Now that it's clean, put it to work</div>
+            <div class="upsell-desc" data-i18n="upsell_2_desc">
+              Need regressions, forecasting, or statistical modelling on this dataset? Or a custom, automated pipeline so you never clean data by hand again?
             </div>
             <div class="upsell-btns">
-              <a class="upsell-btn primary" href="https://stats.eduxellence.org?ref=clean-success" target="_blank">📈 Advanced Statistical Modelling</a>
-              <a class="upsell-btn" href="https://analytics.eduxellence.org?ref=clean-success" target="_blank">🛠 Hire Us For Custom Pipelines</a>
+              <a class="upsell-btn primary" href="https://stats.eduxellence.org?ref=clean-success" target="_blank" data-i18n="upsell_2_btn1">📈 Advanced Statistical Modelling</a>
+              <a class="upsell-btn" href="https://analytics.eduxellence.org?ref=clean-success" target="_blank" data-i18n="upsell_2_btn2">🛠 Hire Us For Custom Pipelines</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Clean button -->
       <button class="clean-btn" id="clean-btn" onclick="startCleaning()" disabled>
         <span class="btn-icon">⚡</span>
-        Clean My Data Automatically
+        <span data-i18n="clean_btn">Clean My Data Automatically</span>
       </button>
 
       <p style="text-align:center;font-size:0.78rem;color:var(--slate);margin-top:.75rem">
-        🔒 Your file is processed privately and deleted from our servers immediately after download.
-        We never store or share your data.
-        Powered by <a href="https://eduxellence.org" target="_blank">Eduxellence Analytics</a>.
+        <span data-i18n="privacy_note">🔒 Your file is processed privately and deleted from our servers immediately after download. We never store or share your data.</span>
+        <span data-i18n="powered_by">Powered by</span> <a href="https://eduxellence.org" target="_blank">Eduxellence Analytics</a>.
       </p>
     </div>
 
-    <!-- How It Works Panel -->
     <div id="tab-howto" class="panel">
-      <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:.5rem">How DataClean Pro Works</h2>
-      <p style="color:var(--slate);margin-bottom:2rem;font-size:.95rem">
+      <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:.5rem" data-i18n="howto_title">How DataClean Pro Works</h2>
+      <p style="color:var(--slate);margin-bottom:2rem;font-size:.95rem" data-i18n="howto_sub">
         11 automated cleaning stages run on your file the moment you click "Clean."
       </p>
       <div style="display:flex;flex-direction:column;gap:.75rem">
-        <div class="feature-item"><div class="feature-icon">🧹</div><div class="feature-text"><div class="ft">Whitespace stripping</div><div class="fd">Column names and all string cells are trimmed of invisible spaces.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">🎯</div><div class="feature-text"><div class="ft">Null marker standardisation</div><div class="fd">Converts N/A, None, #N/A, -, ., blank → proper null values.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">🗑</div><div class="feature-text"><div class="ft">Blank row / column removal</div><div class="fd">Drops rows and columns that are completely empty.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">🔍</div><div class="feature-text"><div class="ft">Smart type detection</div><div class="fd">Auto-identifies numeric, date, categorical, text, boolean, and identifier columns.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">📝</div><div class="feature-text"><div class="ft">Category standardisation</div><div class="fd">MALE / male / Male (with trailing space) → Male. Consistently.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">📅</div><div class="feature-text"><div class="ft">Date standardisation</div><div class="fd">8 different date formats (Jan 15 2024, 15/01/2024, 2024-01-15…) → single YYYY-MM-DD standard.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">💰</div><div class="feature-text"><div class="ft">Currency / numeric parsing</div><div class="fd">$1,200.00 / ₦45,000 / £850 → clean float values for analysis.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">👥</div><div class="feature-text"><div class="ft">Duplicate removal</div><div class="fd">Exact duplicate rows detected and removed, keeping the first occurrence.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">⚠</div><div class="feature-text"><div class="ft">Outlier flagging</div><div class="fd">IQR-based detection flags suspicious values in new _outlier_* columns. We flag — you decide.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">🩹</div><div class="feature-text"><div class="ft">Missing value imputation</div><div class="fd">Numeric columns filled with column median. Categorical columns filled with mode.</div></div></div>
-        <div class="feature-item"><div class="feature-icon">📊</div><div class="feature-text"><div class="ft">Column intelligence report</div><div class="fd">Every column audited: type, missing %, unique count, min/max/mean. Included in your Excel file.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">🧹</div><div class="feature-text"><div class="ft" data-i18n="stage_0_title">Whitespace stripping</div><div class="fd" data-i18n="stage_0_desc">Column names and all string cells are trimmed of invisible spaces.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">🎯</div><div class="feature-text"><div class="ft" data-i18n="stage_1_title">Null marker standardisation</div><div class="fd" data-i18n="stage_1_desc">Converts N/A, None, #N/A, -, ., blank → proper null values.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">🗑</div><div class="feature-text"><div class="ft" data-i18n="stage_2_title">Blank row / column removal</div><div class="fd" data-i18n="stage_2_desc">Drops rows and columns that are completely empty.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">🔍</div><div class="feature-text"><div class="ft" data-i18n="stage_3_title">Smart type detection</div><div class="fd" data-i18n="stage_3_desc">Auto-identifies numeric, date, categorical, text, boolean, and identifier columns.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">📝</div><div class="feature-text"><div class="ft" data-i18n="stage_4_title">Category standardisation</div><div class="fd" data-i18n="stage_4_desc">MALE / male / Male (with trailing space) → Male. Consistently.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">📅</div><div class="feature-text"><div class="ft" data-i18n="stage_5_title">Date standardisation</div><div class="fd" data-i18n="stage_5_desc">8 different date formats (Jan 15 2024, 15/01/2024, 2024-01-15…) → single YYYY-MM-DD standard.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">💰</div><div class="feature-text"><div class="ft" data-i18n="stage_6_title">Currency / numeric parsing</div><div class="fd" data-i18n="stage_6_desc">$1,200.00 / ₦45,000 / £850 → clean float values for analysis.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">👥</div><div class="feature-text"><div class="ft" data-i18n="stage_7_title">Duplicate removal</div><div class="fd" data-i18n="stage_7_desc">Exact duplicate rows detected and removed, keeping the first occurrence.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">⚠</div><div class="feature-text"><div class="ft" data-i18n="stage_8_title">Outlier flagging</div><div class="fd" data-i18n="stage_8_desc">IQR-based detection flags suspicious values in new _outlier_* columns. We flag — you decide.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">🩹</div><div class="feature-text"><div class="ft" data-i18n="stage_9_title">Missing value imputation</div><div class="fd" data-i18n="stage_9_desc">Numeric columns filled with column median. Categorical columns filled with mode.</div></div></div>
+        <div class="feature-item"><div class="feature-icon">📊</div><div class="feature-text"><div class="ft" data-i18n="stage_10_title">Column intelligence report</div><div class="fd" data-i18n="stage_10_desc">Every column audited: type, missing %, unique count, min/max/mean. Included in your Excel file.</div></div></div>
       </div>
     </div>
 
-    <!-- FAQ Panel -->
     <div id="tab-faq" class="panel">
-      <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:1.5rem">Frequently Asked Questions</h2>
+      <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:1.5rem" data-i18n="faq_title">Frequently Asked Questions</h2>
       <div style="display:flex;flex-direction:column;gap:1.25rem">
         <div>
-          <div style="font-weight:600;margin-bottom:.35rem">Is this really free?</div>
-          <div style="color:var(--slate);font-size:.9rem">Yes, completely free. No account, no credit card, no watermark on your output. It is a free tool built by Eduxellence Analytics to help data professionals.</div>
+          <div style="font-weight:600;margin-bottom:.35rem" data-i18n="faq_1_q">Is this really free?</div>
+          <div style="color:var(--slate);font-size:.9rem" data-i18n="faq_1_a">Yes, completely free. No account, no credit card, no watermark on your output. It is a free tool built by Eduxellence Analytics to help data professionals.</div>
         </div>
         <div>
-          <div style="font-weight:600;margin-bottom:.35rem">Is my data private?</div>
-          <div style="color:var(--slate);font-size:.9rem">Your file is processed entirely on the server, used once to generate the clean file, and then deleted immediately. We do not store, read, log, or share your data.</div>
+          <div style="font-weight:600;margin-bottom:.35rem" data-i18n="faq_2_q">Is my data private?</div>
+          <div style="color:var(--slate);font-size:.9rem" data-i18n="faq_2_a">Your file is processed entirely on the server, used once to generate the clean file, and then deleted immediately. We do not store, read, log, or share your data.</div>
         </div>
         <div>
-          <div style="font-weight:600;margin-bottom:.35rem">What file types are supported?</div>
-          <div style="color:var(--slate);font-size:.9rem">CSV (.csv), Excel 2007+ (.xlsx), and older Excel (.xls). Maximum file size is 10 MB. For larger files, use the downloadable Python version.</div>
+          <div style="font-weight:600;margin-bottom:.35rem" data-i18n="faq_3_q">What file types are supported?</div>
+          <div style="color:var(--slate);font-size:.9rem" data-i18n="faq_3_a">CSV (.csv), Excel 2007+ (.xlsx), and older Excel (.xls). Maximum file size is 10 MB. For larger files, use the downloadable Python version.</div>
         </div>
         <div>
-          <div style="font-weight:600;margin-bottom:.35rem">What does the cleaned Excel file contain?</div>
-          <div style="color:var(--slate);font-size:.9rem">Four worksheets: (1) your cleaned data, (2) a full cleaning log of every action taken, (3) a column-by-column intelligence report, and (4) run statistics.</div>
+          <div style="font-weight:600;margin-bottom:.35rem" data-i18n="faq_4_q">What does the cleaned Excel file contain?</div>
+          <div style="color:var(--slate);font-size:.9rem" data-i18n="faq_4_a">Four worksheets: (1) your cleaned data, (2) a full cleaning log of every action taken, (3) a column-by-column intelligence report, and (4) run statistics.</div>
         </div>
         <div>
-          <div style="font-weight:600;margin-bottom:.35rem">What if the tool gets something wrong?</div>
-          <div style="color:var(--slate);font-size:.9rem">The script uses smart heuristics but is not perfect. Always review the cleaning log sheet and the _outlier_* columns before using the data in a model.</div>
+          <div style="font-weight:600;margin-bottom:.35rem" data-i18n="faq_5_q">What if the tool gets something wrong?</div>
+          <div style="color:var(--slate);font-size:.9rem" data-i18n="faq_5_a">The script uses smart heuristics but is not perfect. Always review the cleaning log sheet and the _outlier_* columns before using the data in a model.</div>
         </div>
         <div>
-          <div style="font-weight:600;margin-bottom:.35rem">My project needs more than data cleaning. Can you help?</div>
-          <div style="color:var(--slate);font-size:.9rem">Yes — this is what Eduxellence does professionally. We build full data pipelines, run advanced statistical models in R, Python, SPSS, and EViews, and deliver analysis-ready insights for research teams and enterprises. <a href="https://eduxellence.org/#contact">Book a free audit call →</a></div>
+          <div style="font-weight:600;margin-bottom:.35rem" data-i18n="faq_6_q">My project needs more than data cleaning. Can you help?</div>
+          <div style="color:var(--slate);font-size:.9rem">
+            <span data-i18n="faq_6_a">Yes — this is what Eduxellence does professionally. We build full data pipelines, run advanced statistical models in R, Python, SPSS, and EViews, and deliver analysis-ready insights for research teams and enterprises.</span>
+            <a href="https://eduxellence.org/#contact" data-i18n="faq_6_link">Book a free audit call →</a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ── How To Use ── -->
 <section class="section">
-  <div class="section-label">Three Steps</div>
-  <h2 class="section-title">Easier than making coffee</h2>
-  <p class="section-sub">No installation. No command line. No Python knowledge required.</p>
+  <div class="section-label" data-i18n="steps_label">Three Steps</div>
+  <h2 class="section-title" data-i18n="steps_title">Easier than making coffee</h2>
+  <p class="section-sub" data-i18n="steps_sub">No installation. No command line. No Python knowledge required.</p>
   <div class="steps">
     <div class="step-card">
       <div class="step-num">1</div>
       <div class="step-icon">📂</div>
-      <div class="step-title">Upload your file</div>
-      <div class="step-desc">Drag and drop or click to browse. CSV, XLSX, or XLS. Up to 10 MB.</div>
+      <div class="step-title" data-i18n="step_1_title">Upload your file</div>
+      <div class="step-desc" data-i18n="step_1_desc">Drag and drop or click to browse. CSV, XLSX, or XLS. Up to 10 MB.</div>
     </div>
     <div class="step-card">
       <div class="step-num">2</div>
       <div class="step-icon">⚡</div>
-      <div class="step-title">Click "Clean"</div>
-      <div class="step-desc">Our engine runs 11 cleaning stages automatically. Usually takes under 5 seconds.</div>
+      <div class="step-title" data-i18n="step_2_title">Click "Clean"</div>
+      <div class="step-desc" data-i18n="step_2_desc">Our engine runs 11 cleaning stages automatically. Usually takes under 5 seconds.</div>
     </div>
     <div class="step-card">
       <div class="step-num">3</div>
       <div class="step-icon">⬇</div>
-      <div class="step-title">Download clean data</div>
-      <div class="step-desc">Get a polished Excel file with your clean data, a full audit log, and column stats.</div>
+      <div class="step-title" data-i18n="step_3_title">Download clean data</div>
+      <div class="step-desc" data-i18n="step_3_desc">Get a polished Excel file with your clean data, a full audit log, and column stats.</div>
     </div>
   </div>
 </section>
 
-<!-- ── Contact & Support ── -->
 <section class="section" id="contact" aria-labelledby="support-title">
-  <div class="section-label">Contact &amp; Support</div>
-  <h2 class="section-title" id="support-title">Need help or have a question?</h2>
-  <p class="section-sub">Contact our support team for assistance, enquiries or feedback.</p>
+  <div class="section-label" data-i18n="contact_label">Contact & Support</div>
+  <h2 class="section-title" id="support-title" data-i18n="contact_title">Need help or have a question?</h2>
+  <p class="section-sub" data-i18n="contact_sub">Contact our support team for assistance, enquiries or feedback.</p>
   <div class="support-grid">
     <a class="support-card" href="tel:+2348135980311">
       <span class="support-icon" aria-hidden="true">📞</span>
-      <span class="support-label">Phone</span>
+      <span class="support-label" data-i18n="contact_phone">Phone</span>
       <span class="support-value">+234 813 598 0311</span>
     </a>
     <a class="support-card" href="mailto:eduxellencesolutions@gmail.com">
       <span class="support-icon" aria-hidden="true">✉️</span>
-      <span class="support-label">Email</span>
+      <span class="support-label" data-i18n="contact_email">Email</span>
       <span class="support-value">eduxellencesolutions@gmail.com</span>
     </a>
   </div>
 </section>
 
-<!-- ── CTA ── -->
 <section class="cta-section">
-  <h2>Need more than a script?</h2>
-  <p>Eduxellence helps research teams and enterprises with the full analytical layer — modelling, pipelines, dashboards, and insight delivery.</p>
+  <h2 data-i18n="cta_title">Need more than a script?</h2>
+  <p data-i18n="cta_sub">Eduxellence helps research teams and enterprises with the full analytical layer — modelling, pipelines, dashboards, and insight delivery.</p>
   <div class="cta-btns">
-    <a href="https://eduxellence.org/#contact" class="btn-primary">Book Free 15-Min Audit →</a>
-    <a href="https://github.com/eduxellence/dataclean-pro" target="_blank" class="btn-ghost">⭐ Star on GitHub</a>
+    <a href="https://eduxellence.org/#contact" class="btn-primary" data-i18n="cta_btn1">Book Free 15-Min Audit →</a>
+    <a href="https://github.com/eduxellence/dataclean-pro" target="_blank" class="btn-ghost" data-i18n="cta_btn2">⭐ Star on GitHub</a>
   </div>
 </section>
 
-<!-- ── Footer ── -->
 <footer>
   <p>
-    <strong style="color:rgba(255,255,255,.7)">DataClean Pro</strong> is a free tool by
-    <a href="https://eduxellence.org">Eduxellence Analytics</a> —
-    Elite data solutions for research and enterprise.
+    <strong style="color:rgba(255,255,255,.7)">DataClean Pro</strong> <span data-i18n="footer_line1">is a free tool by</span>
+    <a href="https://eduxellence.org">Eduxellence Analytics</a> — <span data-i18n="footer_line2">Elite data solutions for research and enterprise.</span>
   </p>
   <p style="margin-top:.5rem">
-    <a href="https://eduxellence.org">Home</a> ·
-    <a href="https://eduxellence.org/services">Services</a> ·
-    <a href="#contact">Contact</a> ·
+    <a href="https://eduxellence.org" data-i18n="footer_home">Home</a> ·
+    <a href="https://eduxellence.org/services" data-i18n="footer_services">Services</a> ·
+    <a href="#contact" data-i18n="footer_contact">Contact</a> ·
     <a href="https://github.com/eduxellence/dataclean-pro">GitHub</a> ·
-    <a href="https://eduxellence.org/free-tools">All Free Tools</a>
+    <a href="https://eduxellence.org/free-tools" data-i18n="footer_tools">All Free Tools</a>
   </p>
   <div class="footer-credit">
-    <p>Designed and Developed by Eduxellence Solutions Bright Horizon Ltd.</p>
+    <p data-i18n="footer_credit">Designed and Developed by Eduxellence Solutions Bright Horizon Ltd.</p>
     <p class="footer-contact">
       <a href="tel:+2348135980311">Phone: +234 813 598 0311</a>
       <a href="mailto:eduxellencesolutions@gmail.com">Email: eduxellencesolutions@gmail.com</a>
@@ -1227,22 +1221,244 @@ footer a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; bo
 </footer>
 
 <script>
+const translations = {
+  en: {
+    page_title: "DataClean Pro — Free Online Data Cleaning Tool | Eduxellence Analytics",
+    nav_home: "Home", nav_services: "Services", nav_tools: "Free Tools",
+    nav_cta: "Book an Audit",
+    hero_badge: "✦ Free Online Tool",
+    hero_title_1: "Clean Messy Data in", hero_title_2: "4 Seconds Flat.",
+    hero_sub: "Upload your CSV or Excel file. We fix duplicates, missing values, mixed date formats, currency symbols, inconsistent categories, and outliers — automatically.",
+    stat_login: "No login", stat_login_2: "required",
+    stat_install: "No installation", stat_install_2: "needed",
+    stat_delete_1: "Files deleted", stat_delete_2: "immediately",
+    stat_free: "Free", stat_free_2: "forever",
+    tab_upload: "⬆ Upload & Clean", tab_howto: "📖 How It Works", tab_faq: "💬 FAQ",
+    drop_title: "Drop your file here", drop_sub: "or click to browse your computer",
+    drop_max: "Max 10 MB", browse_btn: "📂 Browse Files",
+    preview_issues: "📋 We found these issues in your file:",
+    preview_raw: "First 5 rows (raw):",
+    upsell_1_strong: "This tool handles cleaning.",
+    upsell_1_text: "For deeper statistical analysis of this data, try",
+    upsell_1_link1: "stats.eduxellence.org →", upsell_1_link2: "Hire our team →",
+    error_default: "An error occurred.",
+    stage_analysing: "Analysing file…",
+    success_title: "Your file is clean!",
+    success_sub: "DataClean Pro processed your file in seconds. Here's what we fixed:",
+    download_btn: "⬇ Download Cleaned File (.xlsx)", clean_another: "↩ Clean another file",
+    upsell_2_title: "🚀 Now that it's clean, put it to work",
+    upsell_2_desc: "Need regressions, forecasting, or statistical modelling on this dataset? Or a custom, automated pipeline so you never clean data by hand again?",
+    upsell_2_btn1: "📈 Advanced Statistical Modelling", upsell_2_btn2: "🛠 Hire Us For Custom Pipelines",
+    clean_btn: "Clean My Data Automatically",
+    privacy_note: "🔒 Your file is processed privately and deleted from our servers immediately after download. We never store or share your data.",
+    powered_by: "Powered by",
+    howto_title: "How DataClean Pro Works",
+    howto_sub: "11 automated cleaning stages run on your file the moment you click \"Clean.\"",
+    faq_title: "Frequently Asked Questions",
+    faq_1_q: "Is this really free?", faq_1_a: "Yes, completely free. No account, no credit card, no watermark on your output. It is a free tool built by Eduxellence Analytics to help data professionals.",
+    faq_2_q: "Is my data private?", faq_2_a: "Your file is processed entirely on the server, used once to generate the clean file, and then deleted immediately. We do not store, read, log, or share your data.",
+    faq_3_q: "What file types are supported?", faq_3_a: "CSV (.csv), Excel 2007+ (.xlsx), and older Excel (.xls). Maximum file size is 10 MB. For larger files, use the downloadable Python version.",
+    faq_4_q: "What does the cleaned Excel file contain?", faq_4_a: "Four worksheets: (1) your cleaned data, (2) a full cleaning log of every action taken, (3) a column-by-column intelligence report, and (4) run statistics.",
+    faq_5_q: "What if the tool gets something wrong?", faq_5_a: "The script uses smart heuristics but is not perfect. Always review the cleaning log sheet and the _outlier_* columns before using the data in a model.",
+    faq_6_q: "My project needs more than data cleaning. Can you help?", faq_6_a: "Yes — this is what Eduxellence does professionally. We build full data pipelines, run advanced statistical models in R, Python, SPSS, and EViews, and deliver analysis-ready insights for research teams and enterprises.", faq_6_link: "Book a free audit call →",
+    steps_label: "Three Steps", steps_title: "Easier than making coffee", steps_sub: "No installation. No command line. No Python knowledge required.",
+    step_1_title: "Upload your file", step_1_desc: "Drag and drop or click to browse. CSV, XLSX, or XLS. Up to 10 MB.",
+    step_2_title: "Click \"Clean\"", step_2_desc: "Our engine runs 11 cleaning stages automatically. Usually takes under 5 seconds.",
+    step_3_title: "Download clean data", step_3_desc: "Get a polished Excel file with your clean data, a full audit log, and column stats.",
+    contact_label: "Contact & Support", contact_title: "Need help or have a question?",
+    contact_sub: "Contact our support team for assistance, enquiries or feedback.",
+    contact_phone: "Phone", contact_email: "Email",
+    cta_title: "Need more than a script?",
+    cta_sub: "Eduxellence helps research teams and enterprises with the full analytical layer — modelling, pipelines, dashboards, and insight delivery.",
+    cta_btn1: "Book Free 15-Min Audit →", cta_btn2: "⭐ Star on GitHub",
+    footer_line1: "is a free tool by", footer_line2: "Elite data solutions for research and enterprise.",
+    footer_home: "Home", footer_services: "Services", footer_contact: "Contact", footer_tools: "All Free Tools",
+    footer_credit: "Designed and Developed by Eduxellence Solutions Bright Horizon Ltd.",
+    result_rows_removed: "Rows removed", result_values_fixed: "Values fixed", result_clean_rows: "Clean rows",
+    issue_total_rows: "Total rows", issue_cols: "Columns", issue_missing: "Missing values", issue_high_missing: "High-missing cols",
+    stage_0: "Stripping whitespace", stage_1: "Standardising null markers", stage_2: "Removing blank rows & columns",
+    stage_3: "Detecting column types", stage_4: "Standardising categories", stage_5: "Parsing & standardising dates",
+    stage_6: "Parsing currency & numerics", stage_7: "Removing duplicate rows", stage_8: "Flagging statistical outliers",
+    stage_9: "Imputing missing values", stage_10: "Generating column report",
+    stage_finalising: "Finalising…", stage_complete: "Complete!"
+  },
+  fr: {
+    page_title: "DataClean Pro — Outil Gratuit de Nettoyage de Données en Ligne | Eduxellence Analytics",
+    nav_home: "Accueil", nav_services: "Services", nav_tools: "Outils Gratuits",
+    nav_cta: "Réserver un Audit",
+    hero_badge: "✦ Outil Gratuit en Ligne",
+    hero_title_1: "Nettoyez des Données Désordonnées en", hero_title_2: "4 Secondes Chrono.",
+    hero_sub: "Téléchargez votre fichier CSV ou Excel. Nous corrigeons les doublons, valeurs manquantes, formats de date mixtes, symboles monétaires, catégories incohérentes et valeurs aberrantes — automatiquement.",
+    stat_login: "Aucune connexion", stat_login_2: "requise",
+    stat_install: "Aucune installation", stat_install_2: "nécessaire",
+    stat_delete_1: "Fichiers supprimés", stat_delete_2: "immédiatement",
+    stat_free: "Gratuit", stat_free_2: "pour toujours",
+    tab_upload: "⬆ Télécharger et Nettoyer", tab_howto: "📖 Comment Ça Marche", tab_faq: "💬 FAQ",
+    drop_title: "Déposez votre fichier ici", drop_sub: "ou cliquez pour parcourir votre ordinateur",
+    drop_max: "Max 10 Mo", browse_btn: "📂 Parcourir les Fichiers",
+    preview_issues: "📋 Nous avons trouvé ces problèmes dans votre fichier :",
+    preview_raw: "5 premières lignes (brutes) :",
+    upsell_1_strong: "Cet outil gère le nettoyage.",
+    upsell_1_text: "Pour une analyse statistique plus approfondie de ces données, essayez",
+    upsell_1_link1: "stats.eduxellence.org →", upsell_1_link2: "Engagez notre équipe →",
+    error_default: "Une erreur s'est produite.",
+    stage_analysing: "Analyse du fichier…",
+    success_title: "Votre fichier est propre !",
+    success_sub: "DataClean Pro a traité votre fichier en quelques secondes. Voici ce que nous avons corrigé :",
+    download_btn: "⬇ Télécharger le Fichier Nettoyé (.xlsx)", clean_another: "↩ Nettoyer un autre fichier",
+    upsell_2_title: "🚀 Maintenant qu'il est propre, mettez-le au travail",
+    upsell_2_desc: "Besoin de régressions, de prévisions ou de modélisation statistique sur ce jeu de données ? Ou d'un pipeline automatisé personnalisé pour ne plus jamais nettoyer de données à la main ?",
+    upsell_2_btn1: "📈 Modélisation Statistique Avancée", upsell_2_btn2: "🛠 Engagez-nous pour des Pipelines Personnalisés",
+    clean_btn: "Nettoyer Mes Données Automatiquement",
+    privacy_note: "🔒 Votre fichier est traité en privé et supprimé de nos serveurs immédiatement après le téléchargement. Nous ne stockons ni ne partageons jamais vos données.",
+    powered_by: "Propulsé par",
+    howto_title: "Comment Fonctionne DataClean Pro",
+    howto_sub: "11 étapes de nettoyage automatisées s'exécutent sur votre fichier dès que vous cliquez sur « Nettoyer ».",
+    faq_title: "Questions Fréquentes",
+    faq_1_q: "Est-ce vraiment gratuit ?", faq_1_a: "Oui, entièrement gratuit. Pas de compte, pas de carte de crédit, pas de filigrane sur votre sortie. C'est un outil gratuit créé par Eduxellence Analytics pour aider les professionnels des données.",
+    faq_2_q: "Mes données sont-elles privées ?", faq_2_a: "Votre fichier est traité entièrement sur le serveur, utilisé une fois pour générer le fichier nettoyé, puis supprimé immédiatement. Nous ne stockons, ne lisons, ne journalisons ni ne partageons vos données.",
+    faq_3_q: "Quels types de fichiers sont pris en charge ?", faq_3_a: "CSV (.csv), Excel 2007+ (.xlsx) et ancien Excel (.xls). La taille maximale du fichier est de 10 Mo. Pour les fichiers plus volumineux, utilisez la version Python téléchargeable.",
+    faq_4_q: "Que contient le fichier Excel nettoyé ?", faq_4_a: "Quatre feuilles de calcul : (1) vos données nettoyées, (2) un journal complet de nettoyage de chaque action effectuée, (3) un rapport d'intelligence colonne par colonne, et (4) des statistiques d'exécution.",
+    faq_5_q: "Et si l'outil se trompe ?", faq_5_a: "Le script utilise des heuristiques intelligentes mais n'est pas parfait. Examinez toujours la feuille du journal de nettoyage et les colonnes _outlier_* avant d'utiliser les données dans un modèle.",
+    faq_6_q: "Mon projet nécessite plus que le nettoyage de données. Pouvez-vous aider ?", faq_6_a: "Oui — c'est ce que fait Eduxellence professionnellement. Nous construisons des pipelines de données complets, exécutons des modèles statistiques avancés en R, Python, SPSS et EViews, et fournissons des informations prêtes pour l'analyse aux équipes de recherche et aux entreprises.", faq_6_link: "Réserver un appel d'audit gratuit →",
+    steps_label: "Trois Étapes", steps_title: "Plus facile que faire du café", steps_sub: "Aucune installation. Aucune ligne de commande. Aucune connaissance Python requise.",
+    step_1_title: "Téléchargez votre fichier", step_1_desc: "Glissez-déposez ou cliquez pour parcourir. CSV, XLSX ou XLS. Jusqu'à 10 Mo.",
+    step_2_title: "Cliquez sur « Nettoyer »", step_2_desc: "Notre moteur exécute 11 étapes de nettoyage automatiquement. Prend généralement moins de 5 secondes.",
+    step_3_title: "Téléchargez les données propres", step_3_desc: "Obtenez un fichier Excel poli avec vos données propres, un journal d'audit complet et des statistiques de colonnes.",
+    contact_label: "Contact et Support", contact_title: "Besoin d'aide ou avez une question ?",
+    contact_sub: "Contactez notre équipe de support pour assistance, demandes ou commentaires.",
+    contact_phone: "Téléphone", contact_email: "Email",
+    cta_title: "Besoin de plus qu'un script ?",
+    cta_sub: "Eduxellence aide les équipes de recherche et les entreprises avec la couche analytique complète — modélisation, pipelines, tableaux de bord et livraison d'informations.",
+    cta_btn1: "Réserver un Audit Gratuit de 15 Min →", cta_btn2: "⭐ Étoile sur GitHub",
+    footer_line1: "est un outil gratuit par", footer_line2: "Solutions de données d'élite pour la recherche et l'entreprise.",
+    footer_home: "Accueil", footer_services: "Services", footer_contact: "Contact", footer_tools: "Tous les Outils Gratuits",
+    footer_credit: "Conçu et Développé par Eduxellence Solutions Bright Horizon Ltd.",
+    result_rows_removed: "Lignes supprimées", result_values_fixed: "Valeurs corrigées", result_clean_rows: "Lignes propres",
+    issue_total_rows: "Total des lignes", issue_cols: "Colonnes", issue_missing: "Valeurs manquantes", issue_high_missing: "Colonnes à fort taux manquant",
+    stage_0: "Suppression des espaces", stage_1: "Normalisation des marqueurs nuls", stage_2: "Suppression des lignes et colonnes vides",
+    stage_3: "Détection des types de colonnes", stage_4: "Normalisation des catégories", stage_5: "Analyse et normalisation des dates",
+    stage_6: "Analyse des devises et numériques", stage_7: "Suppression des lignes en double", stage_8: "Signalement des valeurs aberrantes",
+    stage_9: "Imputation des valeurs manquantes", stage_10: "Génération du rapport de colonnes",
+    stage_finalising: "Finalisation…", stage_complete: "Terminé !"
+  },
+  es: {
+    page_title: "DataClean Pro — Herramienta Gratuita de Limpieza de Datos en Línea | Eduxellence Analytics",
+    nav_home: "Inicio", nav_services: "Servicios", nav_tools: "Herramientas Gratuitas",
+    nav_cta: "Reservar Auditoría",
+    hero_badge: "✦ Herramienta Gratuita en Línea",
+    hero_title_1: "Limpia Datos Desordenados en", hero_title_2: "4 Segundos Exactos.",
+    hero_sub: "Sube tu archivo CSV o Excel. Corregimos duplicados, valores faltantes, formatos de fecha mixtos, símbolos de moneda, categorías inconsistentes y valores atípicos — automáticamente.",
+    stat_login: "Sin inicio de sesión", stat_login_2: "requerido",
+    stat_install: "Sin instalación", stat_install_2: "necesaria",
+    stat_delete_1: "Archivos eliminados", stat_delete_2: "inmediatamente",
+    stat_free: "Gratis", stat_free_2: "para siempre",
+    tab_upload: "⬆ Subir y Limpiar", tab_howto: "📖 Cómo Funciona", tab_faq: "💬 Preguntas",
+    drop_title: "Suelta tu archivo aquí", drop_sub: "o haz clic para buscar en tu computadora",
+    drop_max: "Máx 10 MB", browse_btn: "📂 Examinar Archivos",
+    preview_issues: "📋 Encontramos estos problemas en tu archivo:",
+    preview_raw: "Primeras 5 filas (brutas):",
+    upsell_1_strong: "Esta herramienta maneja la limpieza.",
+    upsell_1_text: "Para un análisis estadístico más profundo de estos datos, prueba",
+    upsell_1_link1: "stats.eduxellence.org →", upsell_1_link2: "Contrata a nuestro equipo →",
+    error_default: "Ocurrió un error.",
+    stage_analysing: "Analizando archivo…",
+    success_title: "¡Tu archivo está limpio!",
+    success_sub: "DataClean Pro procesó tu archivo en segundos. Esto es lo que corregimos:",
+    download_btn: "⬇ Descargar Archivo Limpio (.xlsx)", clean_another: "↩ Limpiar otro archivo",
+    upsell_2_title: "🚀 Ahora que está limpio, ponlo a trabajar",
+    upsell_2_desc: "¿Necesitas regresiones, pronósticos o modelado estadístico en este conjunto de datos? ¿O un pipeline automatizado personalizado para no limpiar datos a mano nunca más?",
+    upsell_2_btn1: "📈 Modelado Estadístico Avanzado", upsell_2_btn2: "🛠 Contrátanos para Pipelines Personalizados",
+    clean_btn: "Limpiar Mis Datos Automáticamente",
+    privacy_note: "🔒 Tu archivo se procesa de forma privada y se elimina de nuestros servidores inmediatamente después de la descarga. Nunca almacenamos ni compartimos tus datos.",
+    powered_by: "Desarrollado por",
+    howto_title: "Cómo Funciona DataClean Pro",
+    howto_sub: "11 etapas de limpieza automatizadas se ejecutan en tu archivo en el momento en que haces clic en \"Limpiar\".",
+    faq_title: "Preguntas Frecuentes",
+    faq_1_q: "¿Esto es realmente gratis?", faq_1_a: "Sí, completamente gratis. Sin cuenta, sin tarjeta de crédito, sin marca de agua en tu salida. Es una herramienta gratuita creada por Eduxellence Analytics para ayudar a profesionales de datos.",
+    faq_2_q: "¿Mis datos son privados?", faq_2_a: "Tu archivo se procesa completamente en el servidor, se usa una vez para generar el archivo limpio y luego se elimina inmediatamente. No almacenamos, leemos, registramos ni compartimos tus datos.",
+    faq_3_q: "¿Qué tipos de archivos se admiten?", faq_3_a: "CSV (.csv), Excel 2007+ (.xlsx) y Excel antiguo (.xls). El tamaño máximo del archivo es de 10 MB. Para archivos más grandes, usa la versión descargable de Python.",
+    faq_4_q: "¿Qué contiene el archivo Excel limpio?", faq_4_a: "Cuatro hojas de cálculo: (1) tus datos limpios, (2) un registro completo de limpieza de cada acción realizada, (3) un informe de inteligencia columna por columna, y (4) estadísticas de ejecución.",
+    faq_5_q: "¿Qué pasa si la herramienta se equivoca?", faq_5_a: "El script usa heurísticas inteligentes pero no es perfecto. Siempre revisa la hoja del registro de limpieza y las columnas _outlier_* antes de usar los datos en un modelo.",
+    faq_6_q: "Mi proyecto necesita más que limpieza de datos. ¿Pueden ayudar?", faq_6_a: "Sí — esto es lo que Eduxellence hace profesionalmente. Construimos pipelines de datos completos, ejecutamos modelos estadísticos avanzados en R, Python, SPSS y EViews, y entregamos información lista para análisis a equipos de investigación y empresas.", faq_6_link: "Reservar una llamada de auditoría gratuita →",
+    steps_label: "Tres Pasos", steps_title: "Más fácil que hacer café", steps_sub: "Sin instalación. Sin línea de comandos. Sin conocimientos de Python requeridos.",
+    step_1_title: "Sube tu archivo", step_1_desc: "Arrastra y suelta o haz clic para buscar. CSV, XLSX o XLS. Hasta 10 MB.",
+    step_2_title: "Haz clic en \"Limpiar\"", step_2_desc: "Nuestro motor ejecuta 11 etapas de limpieza automáticamente. Generalmente toma menos de 5 segundos.",
+    step_3_title: "Descarga los datos limpios", step_3_desc: "Obtén un archivo Excel pulido con tus datos limpios, un registro de auditoría completo y estadísticas de columnas.",
+    contact_label: "Contacto y Soporte", contact_title: "¿Necesitas ayuda o tienes una pregunta?",
+    contact_sub: "Contacta a nuestro equipo de soporte para asistencia, consultas o comentarios.",
+    contact_phone: "Teléfono", contact_email: "Email",
+    cta_title: "¿Necesitas más que un script?",
+    cta_sub: "Eduxellence ayuda a equipos de investigación y empresas con la capa analítica completa — modelado, pipelines, paneles y entrega de información.",
+    cta_btn1: "Reservar Auditoría Gratuita de 15 Min →", cta_btn2: "⭐ Estrella en GitHub",
+    footer_line1: "es una herramienta gratuita de", footer_line2: "Soluciones de datos de élite para investigación y empresa.",
+    footer_home: "Inicio", footer_services: "Servicios", footer_contact: "Contacto", footer_tools: "Todas las Herramientas Gratuitas",
+    footer_credit: "Diseñado y Desarrollado por Eduxellence Solutions Bright Horizon Ltd.",
+    result_rows_removed: "Filas eliminadas", result_values_fixed: "Valores corregidos", result_clean_rows: "Filas limpias",
+    issue_total_rows: "Total de filas", issue_cols: "Columnas", issue_missing: "Valores faltantes", issue_high_missing: "Columnas con muchos faltantes",
+    stage_0: "Eliminando espacios", stage_1: "Estandarizando marcadores nulos", stage_2: "Eliminando filas y columnas vacías",
+    stage_3: "Detectando tipos de columnas", stage_4: "Estandarizando categorías", stage_5: "Analizando y estandarizando fechas",
+    stage_6: "Analizando monedas y numéricos", stage_7: "Eliminando filas duplicadas", stage_8: "Marcando valores atípicos",
+    stage_9: "Imputando valores faltantes", stage_10: "Generando informe de columnas",
+    stage_finalising: "Finalizando…", stage_complete: "¡Completado!"
+  }
+};
+
+let activeLang = 'en';
+
+function t(key, vars) {
+  let text = translations[activeLang]?.[key] || translations.en[key] || key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), v);
+    }
+  }
+  return text;
+}
+
+function applyTranslations(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const text = translations[lang]?.[key];
+    if (text) el.textContent = text;
+  });
+  if (translations[lang]?.page_title) document.title = translations[lang].page_title;
+}
+
+function setSiteLanguage(lang) {
+  if (!translations[lang]) lang = 'en';
+  activeLang = lang;
+  localStorage.setItem('edux_lang', lang);
+  document.documentElement.lang = lang;
+  applyTranslations(lang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = lang;
+  if (document.getElementById('stage-list')?.children.length) renderStages();
+  if (lastSuccessData) showSuccess(lastSuccessData);
+}
+
+function initLanguage() {
+  const saved = localStorage.getItem('edux_lang');
+  if (saved && translations[saved]) {
+    activeLang = saved;
+  } else {
+    const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    activeLang = translations[nav] ? nav : 'en';
+  }
+  document.documentElement.lang = activeLang;
+  applyTranslations(activeLang);
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) switcher.value = activeLang;
+}
+
 let selectedFile = null;
 let cleanedBlob = null;
 let downloadFilename = "cleaned_data.xlsx";
+let lastSuccessData = null;
 
-const STAGES = [
-  "Stripping whitespace",
-  "Standardising null markers",
-  "Removing blank rows & columns",
-  "Detecting column types",
-  "Standardising categories",
-  "Parsing & standardising dates",
-  "Parsing currency & numerics",
-  "Removing duplicate rows",
-  "Flagging statistical outliers",
-  "Imputing missing values",
-  "Generating column report",
+const STAGE_KEYS = [
+  "stage_0","stage_1","stage_2","stage_3","stage_4",
+  "stage_5","stage_6","stage_7","stage_8","stage_9","stage_10"
 ];
 
 function switchTab(id) {
@@ -1296,6 +1512,7 @@ function handleFile(file) {
 function removeFile() {
   selectedFile = null;
   cleanedBlob = null;
+  lastSuccessData = null;
   fileInput.value = "";
   document.getElementById("file-selected").classList.remove("show");
   document.getElementById("preview-box").classList.remove("show");
@@ -1326,19 +1543,19 @@ function renderPreview(data) {
   document.getElementById("issues-grid").innerHTML = `
     <div class="issue-card">
       <div class="issue-num">${data.rows}</div>
-      <div class="issue-label">Total rows</div>
+      <div class="issue-label">${t('issue_total_rows')}</div>
     </div>
     <div class="issue-card">
       <div class="issue-num">${data.cols}</div>
-      <div class="issue-label">Columns</div>
+      <div class="issue-label">${t('issue_cols')}</div>
     </div>
     <div class="issue-card">
       <div class="issue-num ${missingFixed > 0 ? 'red' : 'green'}">${missingFixed}</div>
-      <div class="issue-label">Missing values</div>
+      <div class="issue-label">${t('issue_missing')}</div>
     </div>
     <div class="issue-card">
       <div class="issue-num amber">${data.columns.filter(c => c.missing_pct > 10).length}</div>
-      <div class="issue-label">High-missing cols</div>
+      <div class="issue-label">${t('issue_high_missing')}</div>
     </div>
   `;
 
@@ -1369,7 +1586,7 @@ async function startCleaning() {
   hideSuccess();
   document.getElementById("preview-box").classList.remove("show");
   document.getElementById("clean-btn").disabled = true;
-  document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⏳</span> Cleaning…';
+  document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⏳</span> ' + t('clean_btn');
 
   const progressSection = document.getElementById("progress-section");
   progressSection.classList.add("show");
@@ -1398,19 +1615,21 @@ async function startCleaning() {
     cleanedBlob = await resp.blob();
     downloadFilename = (selectedFile.name.replace(/\.[^.]+$/, "")) + "_cleaned_by_eduxellence.xlsx";
 
-    setProgress(100, "Complete!");
+    setProgress(100, t('stage_complete'));
     markAllStagesDone();
 
     setTimeout(() => {
       progressSection.classList.remove("show");
-      showSuccess({ rowsIn, rowsOut, rowsRemoved, missBefore, missAfter, missFixed });
+      const data = { rowsIn, rowsOut, rowsRemoved, missBefore, missAfter, missFixed };
+      lastSuccessData = data;
+      showSuccess(data);
     }, 600);
 
   } catch (err) {
     progressSection.classList.remove("show");
     showError(err.message || "Something went wrong. Please try again.");
     document.getElementById("clean-btn").disabled = false;
-    document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⚡</span> Clean My Data Automatically';
+    document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⚡</span> <span>' + t('clean_btn') + '</span>';
   }
 }
 
@@ -1426,17 +1645,16 @@ function triggerDownload() {
 
 function resetTool() {
   removeFile();
+  lastSuccessData = null;
   document.getElementById("progress-section").classList.remove("show");
   hideSuccess();
-  document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⚡</span> Clean My Data Automatically';
+  document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⚡</span> <span>' + t('clean_btn') + '</span>';
   cleanedBlob = null;
 }
 
 let progressTimer = null;
-let currentProgress = 0;
 
 function animateProgress() {
-  currentProgress = 0;
   const totalDuration = 4000;
   const interval = 80;
   const steps = totalDuration / interval;
@@ -1446,9 +1664,9 @@ function animateProgress() {
   progressTimer = setInterval(() => {
     step++;
     const pct = Math.min(90, Math.round(90 * (1 - Math.pow(1 - step / steps, 2.5))));
-    setProgress(pct, STAGES[Math.floor(pct / (90 / STAGES.length))] || "Finalising…");
+    const stageIdx = Math.floor(pct / (90 / STAGE_KEYS.length));
+    setProgress(pct, t(STAGE_KEYS[stageIdx] || 'stage_10'));
     updateStageHighlight(pct);
-
     if (step >= steps) clearInterval(progressTimer);
   }, interval);
 }
@@ -1461,14 +1679,14 @@ function setProgress(pct, label) {
 
 function renderStages() {
   const list = document.getElementById("stage-list");
-  list.innerHTML = STAGES.map((s, i) =>
-    `<div class="stage-item" id="stage-${i}"><div class="stage-dot"></div>${s}</div>`
+  list.innerHTML = STAGE_KEYS.map((key, i) =>
+    `<div class="stage-item" id="stage-${i}"><div class="stage-dot"></div>${t(key)}</div>`
   ).join("");
 }
 
 function updateStageHighlight(pct) {
-  const activeIdx = Math.min(STAGES.length - 1, Math.floor(pct / (90 / STAGES.length)));
-  STAGES.forEach((_, i) => {
+  const activeIdx = Math.min(STAGE_KEYS.length - 1, Math.floor(pct / (90 / STAGE_KEYS.length)));
+  STAGE_KEYS.forEach((_, i) => {
     const el = document.getElementById("stage-" + i);
     if (!el) return;
     el.classList.remove("active","done");
@@ -1479,7 +1697,7 @@ function updateStageHighlight(pct) {
 
 function markAllStagesDone() {
   clearInterval(progressTimer);
-  STAGES.forEach((_, i) => {
+  STAGE_KEYS.forEach((_, i) => {
     const el = document.getElementById("stage-" + i);
     if (el) { el.classList.remove("active"); el.classList.add("done"); }
   });
@@ -1488,9 +1706,9 @@ function markAllStagesDone() {
 function showSuccess({ rowsIn, rowsOut, rowsRemoved, missBefore, missAfter, missFixed }) {
   const section = document.getElementById("success-section");
   document.getElementById("result-grid").innerHTML = `
-    <div class="result-card"><div class="result-num">${rowsRemoved}</div><div class="result-lbl">Rows removed</div></div>
-    <div class="result-card"><div class="result-num">${missFixed}</div><div class="result-lbl">Values fixed</div></div>
-    <div class="result-card"><div class="result-num">${rowsOut}</div><div class="result-lbl">Clean rows</div></div>
+    <div class="result-card"><div class="result-num">${rowsRemoved}</div><div class="result-lbl">${t('result_rows_removed')}</div></div>
+    <div class="result-card"><div class="result-num">${missFixed}</div><div class="result-lbl">${t('result_values_fixed')}</div></div>
+    <div class="result-card"><div class="result-num">${rowsOut}</div><div class="result-lbl">${t('result_clean_rows')}</div></div>
   `;
   section.classList.add("show");
   document.getElementById("clean-btn").style.display = "none";
@@ -1500,7 +1718,7 @@ function hideSuccess() {
   document.getElementById("success-section").classList.remove("show");
   document.getElementById("clean-btn").style.display = "";
   document.getElementById("clean-btn").disabled = !selectedFile;
-  document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⚡</span> Clean My Data Automatically';
+  document.getElementById("clean-btn").innerHTML = '<span class="btn-icon">⚡</span> <span>' + t('clean_btn') + '</span>';
 }
 
 function showError(msg) {
@@ -1518,6 +1736,8 @@ function formatBytes(bytes) {
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
   return (bytes / (1024 * 1024)).toFixed(1) + " MB";
 }
+
+initLanguage();
 </script>
 </body>
 </html>
